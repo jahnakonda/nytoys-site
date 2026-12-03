@@ -18,8 +18,8 @@
     });
   }
 
-  // ―― Фильтр каталога ――
-  var chips=document.querySelectorAll(".chip");
+  // ―― Фильтр каталога (кнопки data-f) ――
+  var chips=document.querySelectorAll(".chip[data-f]");
   var cards=document.querySelectorAll(".fcard");
   var counter=document.querySelector(".chips-n");
   if(chips.length&&cards.length){
@@ -35,6 +35,30 @@
           if(show)n++;
         });
         if(counter)counter.textContent="Показано: "+n+" из "+cards.length;
+      });
+    });
+  }
+
+  // ―― Сортировка каталога по алфавиту (кнопки data-s) ――
+  var sorts=document.querySelectorAll(".chip[data-s]");
+  var cardsBox=document.querySelector(".cards");
+  function cardTitle(c){
+    var h=c.querySelector("h3");
+    return (h?h.textContent.replace(/^[««"]+/,"").trim():"");
+  }
+  if(sorts.length&&cardsBox){
+    sorts.forEach(function(ch){
+      ch.addEventListener("click",function(){
+        sorts.forEach(function(c){c.classList.remove("on")});
+        ch.classList.add("on");
+        var m=ch.getAttribute("data-s");
+        if(m==="none")return; // исходный порядок страницы
+        var arr=Array.prototype.slice.call(cardsBox.querySelectorAll(".fcard"));
+        arr.sort(function(a,b){
+          return m==="az" ? cardTitle(a).localeCompare(cardTitle(b),"ru")
+                          : cardTitle(b).localeCompare(cardTitle(a),"ru");
+        });
+        arr.forEach(function(c){cardsBox.appendChild(c)});
       });
     });
   }

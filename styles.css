@@ -139,6 +139,7 @@ footer{background:var(--pine-deep);color:#B9C9B6;margin-top:56px}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding-block:18px 40px}
 .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.fcard[hidden]{display:none}  /* фильтр: не давать .fcard{display:flex} перебивать hidden */
 .fcard .fc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .fbadge{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--pine);border:1px solid var(--line2);border-radius:6px;padding:2px 8px;white-space:nowrap}
 .fcard h3{font:600 19px var(--serif)}
