@@ -63,6 +63,45 @@
     });
   }
 
+  // ―― Фильтр по первой букве названия (бар А–Я, строится из карточек) ――
+  var alphaBar=document.getElementById("alpha-bar");
+  if(alphaBar&&cardsBox){
+    var firstLetter=function(c){
+      var h=c.querySelector("h3");
+      var s=(h?h.textContent.replace(/^[««"»]+/,"").trim():"");
+      return s.charAt(0).toUpperCase();
+    };
+    // русский алфавит полностью; активны только задействованные буквы
+    var RU="АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ";
+    var used={};
+    cards.forEach(function(c){var L=firstLetter(c);if(/^[А-ЯЁ]$/.test(L))used[L]=true;});
+    var order=[];
+    for(var i=0;i<RU.length;i++){var L=RU[i];if(used[L])order.push(L);}
+    // латиница — в хвосте, тоже по факту использования, без «пустых» кнопок
+    Object.keys(used).sort().forEach(function(L){if(!~order.indexOf(L))order.push(L);});
+    var activeLetter=null;
+    order.forEach(function(L){
+      var b=document.createElement("button");
+      b.className="chip";b.type="button";b.textContent=L;
+      b.addEventListener("click",function(){
+        // повторный клик по букве — сброс фильтра
+        activeLetter=(activeLetter===L)?null:L;
+        Array.prototype.forEach.call(alphaBar.children,function(x){x.classList.toggle("on",x.textContent===activeLetter);});
+        var chipsF=document.querySelectorAll(".chip[data-f]");
+        Array.prototype.forEach.call(chipsF,function(x){x.classList.remove("on")});
+        var allBtn=Array.prototype.filter.call(chipsF,function(x){return x.getAttribute("data-f")==="все"})[0];
+        if(allBtn)allBtn.classList.add("on");
+        var n=0;
+        cards.forEach(function(c){
+          var show=!activeLetter||firstLetter(c)===activeLetter;
+          c.hidden=!show;if(show)n++;
+        });
+        if(counter)counter.textContent="Показано: "+n+" из "+cards.length;
+      });
+      alphaBar.appendChild(b);
+    });
+  }
+
   // ―― Форма подписки: честная заглушка (бэкенд подключается позже) ――
   var form=document.querySelector(".subs form");
   var msg=document.querySelector(".subs-msg");
