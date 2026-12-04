@@ -223,6 +223,7 @@ footer{background:var(--pine-deep);color:#B9C9B6;margin-top:56px}
 .art-gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;
   background:#EFEDE4;cursor:zoom-in;transition:transform .18s ease,box-shadow .18s ease}
 .art-gal img:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(38,48,41,.14)}
+.art>img{cursor:zoom-in}
 dialog.lb{border:0;padding:0;background:rgba(20,24,21,.92);width:100vw;height:100vh;max-width:100vw;max-height:100vh}
 dialog.lb::backdrop{background:rgba(20,24,21,.92)}
 dialog.lb .lb__scroll{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -240,3 +241,11 @@ dialog.lb .lb__n{top:50%;right:16px;transform:translateY(-50%)}
 dialog.lb .lb__cnt{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
   color:#DDD8CC;font-size:13px;letter-spacing:.4px}
 @media (prefers-reduced-motion:reduce){.art-gal img{transition:none}}
+/* полировка финального прогона (impeccable-design-polish) */
+@media (max-width:640px){
+  dialog.lb .lb__scroll{padding:56px 10px}
+  dialog.lb figure img{max-height:70vh}
+  dialog.lb .lb__p{left:6px}
+  dialog.lb .lb__n{right:6px}
+}
+.art-gal img:focus-visible,summary:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}

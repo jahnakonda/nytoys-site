@@ -116,11 +116,11 @@
   // ―― Галерея постов: клик по фото → фуллскрин-просмотр (как в соцсетях) ――
   var gi=0,gset=[];
   document.addEventListener("click",function(e){
-    var im=e.target.closest&&e.target.closest(".art-gal img");
+    var im=e.target.closest&&e.target.closest(".art-gal img,.art>img");
     if(!im)return;
     e.preventDefault();
-    var box=im.closest(".art-gal");
-    gset=Array.prototype.slice.call(box.querySelectorAll("img"));
+    var box=im.closest("article.art");
+    gset=Array.prototype.slice.call(box.querySelectorAll(".art>img,.art-gal img"));
     gi=gset.indexOf(im);
     if(!glb){
       glb=document.createElement("dialog");
