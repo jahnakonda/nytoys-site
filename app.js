@@ -82,13 +82,15 @@
     for(var i=0;i<RU.length;i++){var L=RU[i];if(used[L])order.push(L);}
     for(var j=0;j<26;j++){var XL=String.fromCharCode(65+j);if(used[XL])order.push(XL);}
     var activeLetter=null;
-    // латиница — отдельной строкой ниже, приглушённым тоном
-    if(order.length&&/[A-Z]/.test(order.join(""))){
-      var sep=document.createElement("span");
-      sep.className="alpha-sep";
-      alphaBar.appendChild(sep);
-    }
+    var sepAdded=false;
     order.forEach(function(L){
+      // латиница — строкой ниже: разделитель перед ПЕРВОЙ латинской буквой
+      if(!sepAdded&&/[A-Z]/.test(L)){
+        var sep=document.createElement("span");
+        sep.className="alpha-sep";
+        alphaBar.appendChild(sep);
+        sepAdded=true;
+      }
       var b=document.createElement("button");
       b.className="chip"+(/[A-Z]/.test(L)?" lat":"");b.type="button";b.textContent=L;
       b.addEventListener("click",function(){

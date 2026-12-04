@@ -251,8 +251,8 @@ dialog.lb .lb__cnt{position:absolute;bottom:18px;left:50%;transform:translateX(-
 .art-gal img:focus-visible,summary:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
 /* латиница в баре букв — вынесена на строку ниже, приглушённая */
 #alpha-bar{flex-wrap:wrap}
-.alpha-sep{flex-basis:100%;height:0}
-# фон — 50% зелёного; надпись тёмная, читается; hover — вариация фона чуть темнее
+.alpha-sep{flex:0 0 100%;height:0;width:0;margin:0;border:0}
+/* фон — 50% зелёного; надпись тёмная, читается; hover — вариация фона чуть темнее */
 .chips.alpha .chip.lat{background:#c0cdc6;border-color:#c0cdc6;color:var(--ink)}
 .chips.alpha .chip.lat:hover{background:#aebeb2;border-color:#aebeb2;color:var(--ink)}
 .chips.alpha .chip.lat.on{background:var(--pine);border-color:var(--pine);color:#fff}
