@@ -74,11 +74,11 @@
     // русский алфавит полностью; активны только задействованные буквы
     var RU="АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ";
     var used={};
-    cards.forEach(function(c){var L=firstLetter(c);if(/^[А-ЯЁ]$/.test(L))used[L]=true;});
+    cards.forEach(function(c){var L=firstLetter(c);
+      if(/^[А-ЯЁ]$/.test(L)||/^[A-Z]$/.test(L))used[L]=true;});
     var order=[];
     for(var i=0;i<RU.length;i++){var L=RU[i];if(used[L])order.push(L);}
-    // латиница — в хвосте, тоже по факту использования, без «пустых» кнопок
-    Object.keys(used).sort().forEach(function(L){if(!~order.indexOf(L))order.push(L);});
+    for(var j=0;j<26;j++){var XL=String.fromCharCode(65+j);if(used[XL])order.push(XL);}
     var activeLetter=null;
     order.forEach(function(L){
       var b=document.createElement("button");
@@ -111,6 +111,52 @@
       if(!form.checkValidity()){form.reportValidity();return;}
       msg.textContent="Спасибо! Автоподписка подключается на этапе бэкенда — пока проще подписаться в Telegram илиVK по кнопке выше.";
     });
+  }
+
+  // ―― Галерея постов: клик по фото → фуллскрин-просмотр (как в соцсетях) ――
+  var gi=0,gset=[];
+  document.addEventListener("click",function(e){
+    var im=e.target.closest&&e.target.closest(".art-gal img");
+    if(!im)return;
+    e.preventDefault();
+    var box=im.closest(".art-gal");
+    gset=Array.prototype.slice.call(box.querySelectorAll("img"));
+    gi=gset.indexOf(im);
+    if(!glb){
+      glb=document.createElement("dialog");
+      glb.className="lb";
+      glb.innerHTML='  <div class="lb__scroll"><figure><img alt=""><figcaption></figcaption></figure>'+
+        '    <button class="lb__x" aria-label="Закрыть">×</button>'+
+        '    <button class="lb__p" aria-label="Предыдущее">‹</button>'+
+        '    <button class="lb__n" aria-label="Следующее">›</button>'+
+        '    <div class="lb__cnt"></div></div>';
+      document.body.appendChild(glb);
+      glb.addEventListener("click",function(e){
+        if(e.target===glb||e.target.closest(".lb__x")||e.target.tagName==="FIGURE"||e.target.className==="lb__scroll")glb.close();
+        if(e.target.closest(".lb__p"))draw(-1);
+        if(e.target.closest(".lb__n"))draw(1);
+      });
+      document.addEventListener("keydown",function(e){
+        if(!glb.open)return;
+        if(e.key==="ArrowLeft")draw(-1);
+        if(e.key==="ArrowRight")draw(1);
+        if(e.key==="Escape")glb.close();
+      });
+      glb.addEventListener("cancel",function(e){e.preventDefault();});
+    }
+    if(!glb.open)glb.showModal();
+    draw(0);
+  });
+  var glb=null;
+  function draw(d){
+    if(!gset.length)return;
+    gi=Math.min(Math.max(gi+d,0),gset.length-1);
+    var s=gset[gi],fig=glb.querySelector("figure");
+    glb.querySelector("figure img").src=s.currentSrc||s.src;
+    glb.querySelector("figure img").alt=s.alt||"";
+    fig.classList.toggle("no-cap",!s.alt);
+    glb.querySelector("figcaption").textContent=s.alt||"";
+    glb.querySelector(".lb__cnt").textContent=(gi+1)+" / "+gset.length;
   }
 
   // ―― Появление блоков при скролле ――
