@@ -23,6 +23,8 @@
   var cards=document.querySelectorAll(".fcard");
   var counter=document.querySelector(".chips-n");
   if(chips.length&&cards.length){
+    // счётчик честный уже на загрузке страницы (не только после клика)
+    if(counter)counter.textContent="Показано: "+cards.length+" из "+cards.length;
     chips.forEach(function(ch){
       ch.addEventListener("click",function(){
         chips.forEach(function(c){c.classList.remove("on")});
@@ -80,9 +82,15 @@
     for(var i=0;i<RU.length;i++){var L=RU[i];if(used[L])order.push(L);}
     for(var j=0;j<26;j++){var XL=String.fromCharCode(65+j);if(used[XL])order.push(XL);}
     var activeLetter=null;
+    // латиница — отдельной строкой ниже, приглушённым тоном
+    if(order.length&&/[A-Z]/.test(order.join(""))){
+      var sep=document.createElement("span");
+      sep.className="alpha-sep";
+      alphaBar.appendChild(sep);
+    }
     order.forEach(function(L){
       var b=document.createElement("button");
-      b.className="chip";b.type="button";b.textContent=L;
+      b.className="chip"+(/[A-Z]/.test(L)?" lat":"");b.type="button";b.textContent=L;
       b.addEventListener("click",function(){
         // повторный клик по букве — сброс фильтра
         activeLetter=(activeLetter===L)?null:L;
