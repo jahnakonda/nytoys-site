@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>FABRIKA — приём кода авторизации ВК</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 16px;color:#17322b}
+code{display:block;white-space:pre-wrap;word-break:break-all;background:#eef4f0;padding:12px;border-radius:8px;font-size:15px}
+h1{font-size:22px}</style></head>
+<body>
+<h1>Страница приёма кода авторизации ВК ID (FABRIKA)</h1>
+<p>Если вы попали сюда после авторизации — скопируйте строку ниже (код из адреса страницы) и отправьте агенту. Страница ничего не отправляет и не хранит.</p>
+<p><code id="code">…</code></p>
+<script>
+document.getElementById("code").textContent = location.href;
+</script>
+</body></html>
