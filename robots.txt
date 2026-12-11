@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jahnakonda.github.io/nytoys-site/sitemap.xml
